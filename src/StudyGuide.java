@@ -125,7 +125,28 @@ public class StudyGuide {
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
   public static int sumOddBranches(TreeNode root) {
-    return 0;
+    int sum = 0;
+    return traverse_sumOddBranches(root, sum);
+  }
+
+  private static int traverse_sumOddBranches(TreeNode root, int sum) {
+    if (root == null) return 0;
+
+    if (root.left != null && root.right != null) {
+      if (root.data % 2 != 0) {
+        sum += root.data;
+      }
+    } else if (root.left != null) {
+      if (root.data % 2 != 0) {
+        sum += root.data;
+      }
+    } else if (root.right != null) {
+      if (root.data % 2 != 0) {
+        sum += root.data;
+      }
+    }
+
+    return traverse_sumOddBranches(root.left, sum) + traverse_sumOddBranches(root.right, sum) + sum;
   }
 
   /**

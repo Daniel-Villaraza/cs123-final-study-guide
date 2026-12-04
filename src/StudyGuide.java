@@ -25,11 +25,11 @@ public class StudyGuide {
     int sum = 0;
 
     while (head != null) {
-      if (head.data % 2 != 0) {
+      if (idx % 2 != 0) {
         sum += head.data;
-        idx++;
       }
-
+      
+      idx++;
       head = head.next;
     }
 

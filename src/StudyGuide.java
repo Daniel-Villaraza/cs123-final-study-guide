@@ -88,7 +88,21 @@ public class StudyGuide {
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
   public static int sumEvenLeaves(TreeNode root) {
-      return 0;
+    if (root == null) return 0;
+
+    int sum = 0;
+
+    return traverse(root, sum);
+  }
+
+  private static int traverse(TreeNode root, int sum) {
+    if (root == null) return 0;
+
+    if (root.data % 2 == 0) {
+      sum += root.data;
+    }
+
+    return traverse(root.left, sum) + traverse(root.right, sum);
   }
 
   /**

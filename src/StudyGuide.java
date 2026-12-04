@@ -19,7 +19,21 @@ public class StudyGuide {
    * @return the sum of the elements at odd indexes, or 0 if there are none
    */
   public static int sumOddIndexes(ListNode head) {
-    return 0;
+    if (head == null) return 0;
+
+    int idx = 0;
+    int sum = 0;
+
+    while (head != null) {
+      if (head.data % 2 != 0) {
+        sum += head.data;
+        idx++;
+      }
+
+      head = head.next;
+    }
+
+    return sum;
   }
 
   /**

@@ -19,6 +19,8 @@ public class StudyGuide {
    * @param head the head of a linked list of integers; will not be null
    * @return the sum of the elements at odd indexes, or 0 if there are none
    */
+
+  // FIX: changed head.data to idx and incremented idx outside of while loop
   public static int sumOddIndexes(ListNode head) {
     if (head == null) return 0;
 
@@ -48,6 +50,8 @@ public class StudyGuide {
    *             contain at least 4 values
    * @return the largest of the last 3 values in the list
    */
+
+  // FIX: No fix necessary
   public static int maxOfLastThree(ListNode head) {
     int largest = Integer.MIN_VALUE;
     ListNode current = head;
@@ -88,6 +92,9 @@ public class StudyGuide {
    * @param root the root of a binary tree of integers; will not be null
    * @return the sum of the even-valued leaf nodes, or 0 if there are none
    */
+
+  // FIX: No fix necessary
+  // NOTE: Paper code was correct in the first place; incorrectly copied to VS Code
   public static int sumEvenLeaves(TreeNode root) {
     if (root == null) return 0;
 
@@ -125,6 +132,9 @@ public class StudyGuide {
    * @param root the root of a binary tree of integers; will not be null
    * @return the sum of the odd-valued branch nodes, or 0 if there are none
    */
+
+  // FIX: Moved sum declaration inside the traverse method, removing need to pass it into the method; 
+  // sum was being counted multiple times
   public static int sumOddBranches(TreeNode root) {
     return traverse_sumOddBranches(root);
   }
@@ -157,6 +167,8 @@ public class StudyGuide {
    * @param head the head of a linked list of integers; will not be null
    * @return a map from each value in the list to its number of occurrences
    */
+
+  // FIX: No fix necessary
   public static Map<Integer, Integer> countOccurrences(ListNode head) {
     Map<Integer, Integer> numCount = new HashMap<>();
 
@@ -192,6 +204,9 @@ public class StudyGuide {
    * @return "list" if the list has a higher range, "tree" if the tree
    *         has a higher range (there will not be a tie)
    */
+
+  // FIX: No fix necessary
+  // NOTE: Paper code was correct in the first place; incorrectly copied to VS Code
   public static String higherRange(ListNode head, TreeNode root) {
     int listMin = Integer.MAX_VALUE;
     int listMax = Integer.MIN_VALUE;
@@ -271,6 +286,8 @@ public class StudyGuide {
    * @return "list" if the list has a higher average, "tree" if the tree
    *         has a higher average (there will not be a tie)
    */
+
+  // FIX: No fix necessary
   public static String higherAverage(ListNode head, TreeNode root) {
     int listSum = 0;
     int listCount = 0;

@@ -272,6 +272,51 @@ public class StudyGuide {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
+    int listSum = 0;
+    int listCount = 0;
+
+    while(head != null) {
+      listSum += head.data;
+      listCount++;
+
+      head = head.next;
+    }
+
+    double listAvg = 1.0 * listSum / listCount;
+    double treeAvg = 1.0 * getTreeSum(root) / getTreeSize(root);
+
+    if (listAvg > treeAvg) return "list";
+    if (listAvg < treeAvg) return "tree";
+    return "";
+  }
+
+  private static int getTreeSum(TreeNode root) {
+    int treeSum = 0;
+    treeSum = treeSumTraverse(root, treeSum);
+    return treeSum;
+  }
+
+  private static int treeSumTraverse(TreeNode root, int treeSum) {
+    if (root == null) return 0;
+    int leftSum = treeSumTraverse(root.left, treeSum);
+    int rightSum = treeSumTraverse(root.right, treeSum);
+    int parentSum = root.data;
+    treeSum = leftSum + rightSum + parentSum;
+    return treeSum;
+  }
+
+  private static int getTreeSize(TreeNode root) {
+    int treeSize = 0;
+    treeSize = treeSizeTraverse(root, treeSize);
+    return treeSize;
+  }
+
+  private static int treeSizeTraverse(TreeNode root, int treeSize) {
+    if (root == null) return treeSize;
+    int leftChild = treeSizeTraverse(root.left, treeSize);
+    int rightChild = treeSizeTraverse(root.right, treeSize);
+    int parent = 1;
+    treeSize = leftChild + rightChild + parent;
+    return treeSize;
   }
 }

@@ -193,7 +193,64 @@ public class StudyGuide {
    *         has a higher range (there will not be a tie)
    */
   public static String higherRange(ListNode head, TreeNode root) {
-    return null;
+    int listMin = Integer.MAX_VALUE;
+    int listMax = Integer.MIN_VALUE;
+
+    while (head != null) {
+      if (listMin > head.data) {
+        listMin = head.data;
+      }
+
+      if (listMax < head.data) {
+        listMax = head.data;
+      }
+
+      head = head.next;
+    }
+
+    int listRange = listMax - listMin;
+    
+    int treeRange = getTreeRange(root);
+
+    if (listRange > treeRange) {
+      return "list";
+    } else if (listRange < treeRange) {
+      return "tree";
+    }
+
+    return "";
+  }
+
+  private static int getTreeRange(TreeNode root) {
+    int treeMax = Integer.MAX_VALUE;
+    int treeMin = Integer.MIN_VALUE;
+    return getMax(root, treeMax) - getMin(root, treeMin);
+  }
+
+  private static int getMax(TreeNode root, int treeMax) {
+    if (root == null) return treeMax;
+
+    int maxLeft = getMax(root.left, treeMax);
+    int maxRight = getMax(root.right, treeMax);
+
+    if (treeMax < root.data) treeMax = root.data;
+    if (treeMax < maxLeft) treeMax = maxLeft;
+    if (treeMax < maxRight) treeMax = maxRight;
+
+    return treeMax;
+  }
+
+  private static int getMin(TreeNode root, int treeMin) {
+    if (root == null) return treeMin;
+
+    int minLeft = getMin(root.left, treeMin);
+    int minRight = getMin(root.right, treeMin);
+
+    if (treeMin < root.data) treeMin = root.data;
+    if (treeMin < minLeft) treeMin = minLeft;
+    if (treeMin < minRight) treeMin = minRight;
+
+    return treeMin;
   }
 
   /**

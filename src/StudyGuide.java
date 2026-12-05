@@ -222,8 +222,8 @@ public class StudyGuide {
   }
 
   private static int getTreeRange(TreeNode root) {
-    int treeMax = Integer.MAX_VALUE;
-    int treeMin = Integer.MIN_VALUE;
+    int treeMin = Integer.MAX_VALUE;
+    int treeMax = Integer.MIN_VALUE;
     return getMax(root, treeMax) - getMin(root, treeMin);
   }
 
@@ -246,9 +246,9 @@ public class StudyGuide {
     int minLeft = getMin(root.left, treeMin);
     int minRight = getMin(root.right, treeMin);
 
-    if (treeMin < root.data) treeMin = root.data;
-    if (treeMin < minLeft) treeMin = minLeft;
-    if (treeMin < minRight) treeMin = minRight;
+    if (treeMin > root.data) treeMin = root.data;
+    if (treeMin > minLeft) treeMin = minLeft;
+    if (treeMin > minRight) treeMin = minRight;
 
     return treeMin;
   }
